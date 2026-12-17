@@ -1,0 +1,285 @@
+:root{
+  --bg:#030603;
+  --panel:rgba(4,12,6,.88);
+  --g:#3CFF7F;
+  --g2:#1FA854;
+  --dim:#6FB586;
+  --line:rgba(60,255,127,.28);
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace
+}
+
+*{
+  box-sizing:border-box
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--g);
+  font-family:var(--mono);
+  font-size:1rem;
+  line-height:1.7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 16px
+}
+
+#rain{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  opacity:.35
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)
+}
+
+a{
+  color:inherit
+}
+
+:focus-visible{
+  outline:2px dashed var(--g);
+  outline-offset:3px
+}
+
+::selection{
+  background:var(--g);
+  color:#000
+}
+
+.term{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:940px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  box-shadow:0 0 40px rgba(60,255,127,.15),inset 0 0 60px rgba(60,255,127,.04);
+  backdrop-filter:blur(2px)
+}
+
+.bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px 18px;
+  padding:10px 18px;
+  border-bottom:1px solid var(--line);
+  background:rgba(60,255,127,.06)
+}
+
+.bar .title{
+  color:var(--dim);
+  font-size:.8rem;
+  margin-right:auto
+}
+
+.header{
+  display:flex;
+  gap:6px
+}
+
+.link{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  text-decoration:none;
+  color:var(--dim);
+  border:1px solid transparent;
+  font-size:.9rem
+}
+
+.link:hover{
+  color:var(--g);
+  border-color:var(--line)
+}
+
+.link[aria-current="page"]{
+  color:#000;
+  background:var(--g)
+}
+
+.link ion-icon{
+  font-size:1.1rem
+}
+
+main{
+  padding:34px 28px 40px;
+  min-height:420px
+}
+
+.prompt{
+  margin:0 0 22px;
+  color:var(--dim);max-width:none
+}
+
+.prompt b{
+  color:var(--g);font-weight:700
+}
+
+.cursor{
+  display:inline-block;
+  width:.6em;
+  height:1.1em;
+  background:var(--g);
+  vertical-align:text-bottom;
+  animation:blink 1s step-end infinite
+}
+
+@keyframes blink{
+  50%{opacity:0}
+}
+
+html.js .out{
+  opacity:0;transition:opacity .4s
+}
+
+html.js .out.show{
+  opacity:1
+}
+
+h1,h2{
+  margin:0 0 20px;
+  font-weight:700;
+  text-shadow:0 0 12px rgba(60,255,127,.55);
+  line-height:1.2
+}
+
+h1{
+  font-size:clamp(1.7rem,4.5vw,2.6rem)
+}
+
+h1::before,h2::before{
+  content:'# ';color:var(--g2)
+}
+
+h2{
+  font-size:1.3rem
+}
+
+p{
+  max-width:68ch;
+  margin:0 0 16px;
+  color:#B4F5C8
+}
+
+p.italic{
+  color:var(--dim);
+  font-style:italic;
+  margin-top:26px
+}
+
+.hero{
+  display:flex;
+  gap:30px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:36px
+}
+
+.picture{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border:1px solid var(--g);
+  padding:5px;
+  background:#000;
+  filter:grayscale(1) contrast(1.15) sepia(1) hue-rotate(75deg) saturate(2.2);
+  box-shadow:0 0 22px rgba(60,255,127,.4)
+}
+
+#welcome{
+  font-size:clamp(1.2rem,3vw,1.8rem);
+  font-weight:700;
+  min-height:1.4em;
+  text-shadow:0 0 14px var(--g)
+}
+
+#welcome.typing{
+  border-right:.55em solid var(--g)
+}
+
+.cards-container{
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:40px
+}
+
+.skills-list,.contact-list{
+  list-style:none;
+  margin:0;
+  padding:0
+}
+
+.skills-list li{
+  padding:4px 0 4px 2ch;
+  position:relative;
+  color:#B4F5C8
+}
+
+.skills-list li::before{
+  content:'>';
+  position:absolute;
+  left:0;
+  color:var(--g)
+}
+
+.contact-list li{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:12px 0;
+  border-bottom:1px dashed var(--line);
+  font-size:1.1rem;
+  word-break:break-all
+}
+
+.contact-list ion-icon{
+  font-size:1.4rem;
+  flex:none
+}
+
+a.contact-link{
+  text-decoration:none;
+  border-bottom:1px solid var(--g2);
+  color:#B4F5C8
+}
+
+a.contact-link:hover{
+  background:var(--g);
+  color:#000
+}
+
+@media(max-width:700px){
+  main{
+    padding:26px 18px 32px
+  }
+    .cards-container{
+      grid-template-columns:1fr;
+      gap:28px
+    }
+    .bar .title{
+      width:100%
+    }
+  }
+
+@media(prefers-reduced-motion:reduce){
+  .cursor{
+    animation:none
+  }
+  html.js .out{
+    transition:none
+  }
+}
